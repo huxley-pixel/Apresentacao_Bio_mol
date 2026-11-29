@@ -130,7 +130,6 @@ body {
     position: relative;
     text-align: center;
     justify-content: center;
-    perspective: 1200px;
 }
 
 .hero-background {
@@ -341,12 +340,14 @@ body {
 }
 
 /* =========================================
-   FILIGRANES DE LA CAPA (ADN TOURNANT SUR LUI-MÊME)
+   FILIGRANES DE LA CAPA (EFFET DE FLOTTEMENT ACCENTUÉ)
    ========================================= */
 
-@keyframes spin-own-axis {
-    0% { transform: rotateX(15deg) rotateZ(0deg); }
-    100% { transform: rotateX(15deg) rotateZ(360deg); }
+/* Mouvement de 40px vers le haut, 10px sur le côté et zoom de 5% */
+@keyframes float {
+    0% { transform: translate(0px, 0px) scale(1); }
+    50% { transform: translate(10px, -40px) scale(1.05); }
+    100% { transform: translate(0px, 0px) scale(1); }
 }
 
 #capa::before {
@@ -364,7 +365,10 @@ body {
     filter: blur(1px) grayscale(100%);
     z-index: 0; 
     pointer-events: none;
-    animation: spin-own-axis 25s linear infinite;
+    
+    /* Application de l'animation */
+    animation: float 7s ease-in-out infinite;
+    
     mask-image: radial-gradient(circle, black 50%, transparent 100%);
     -webkit-mask-image: radial-gradient(circle, black 50%, transparent 100%);
 }
@@ -408,18 +412,16 @@ body {
     transform: scale(0.8);
 }
 
-/* Bulle gauche : Bleu Nuit avec texte blanc */
 .bubble-left {
     align-self: flex-start;
-    background-color: var(--ink-navy); /* Changé ici */
-    color: var(--white);               /* Changé ici */
+    background-color: var(--ink-navy);
+    color: var(--white);
     border: 1px solid var(--ink-navy);
     border-bottom-left-radius: 0;
     animation-delay: 0.2s;
     margin-left: 10%;
 }
 
-/* Bulle droite : Bordeaux avec texte blanc */
 .bubble-right {
     align-self: flex-end;
     background-color: var(--burgundy);
