@@ -130,7 +130,7 @@ body {
     position: relative;
     text-align: center;
     justify-content: center;
-    perspective: 1200px; /* Profondeur pour l'effet 3D */
+    perspective: 1200px;
 }
 
 .hero-background {
@@ -344,7 +344,6 @@ body {
    FILIGRANES DE LA CAPA (ADN TOURNANT SUR LUI-MÊME)
    ========================================= */
 
-/* Animation : Inclinaison (rotateX) + Rotation sur elle-même (rotateZ) */
 @keyframes spin-own-axis {
     0% { transform: rotateX(15deg) rotateZ(0deg); }
     100% { transform: rotateX(15deg) rotateZ(360deg); }
@@ -365,10 +364,7 @@ body {
     filter: blur(1px) grayscale(100%);
     z-index: 0; 
     pointer-events: none;
-    
-    /* Application de la nouvelle animation */
     animation: spin-own-axis 25s linear infinite;
-    
     mask-image: radial-gradient(circle, black 50%, transparent 100%);
     -webkit-mask-image: radial-gradient(circle, black 50%, transparent 100%);
 }
@@ -412,16 +408,18 @@ body {
     transform: scale(0.8);
 }
 
+/* Bulle gauche : Bleu Nuit avec texte blanc */
 .bubble-left {
     align-self: flex-start;
-    background-color: var(--white);
-    color: var(--ink-navy);
+    background-color: var(--ink-navy); /* Changé ici */
+    color: var(--white);               /* Changé ici */
     border: 1px solid var(--ink-navy);
     border-bottom-left-radius: 0;
     animation-delay: 0.2s;
     margin-left: 10%;
 }
 
+/* Bulle droite : Bordeaux avec texte blanc */
 .bubble-right {
     align-self: flex-end;
     background-color: var(--burgundy);
