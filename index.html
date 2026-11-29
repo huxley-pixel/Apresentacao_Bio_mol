@@ -26,12 +26,13 @@
         </div>
     </header>
 
-    <!-- EN-TÊTE POUR LES AUTRES SLIDES (Menu 3 boutons) -->
+    <!-- EN-TÊTE POUR LES AUTRES SLIDES (Menu 4 boutons) -->
     <header class="site-header content-header" id="header-content">
         <nav class="main-nav">
-            <button id="nav-btn-intro" class="nav-btn" onclick="changeSlide('slide-intro')">1. Introdução e Problemática</button>
-            <button id="nav-btn-res1" class="nav-btn" onclick="changeSlide('slide1')">2. Resultados I</button>
-            <button id="nav-btn-res2" class="nav-btn" onclick="changeSlide('slide3')">3. Resultados II e Discussão</button>
+            <button id="nav-btn-intro" class="nav-btn" onclick="changeSlide('slide-intro')">Introdução</button>
+            <button id="nav-btn-prob" class="nav-btn" onclick="changeSlide('slide-prob')">Problemática</button>
+            <button id="nav-btn-res" class="nav-btn" onclick="changeSlide('slide-res1')">Resultados</button>
+            <button id="nav-btn-disc" class="nav-btn" onclick="changeSlide('slide-disc')">Discussão</button>
         </nav>
     </header>
 
@@ -55,14 +56,13 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- SLIDES DE CONTENU : PARTIE 1 (INTRODUÇÃO)  -->
+    <!-- SLIDE : INTRODUÇÃO                         -->
     <!-- ========================================== -->
     <section id="slide-intro" class="slide">
         <div class="content-layout">
             <div class="text-box">
-                <h2 class="slide-title">1. Introdução e Problemática</h2>
+                <h2 class="slide-title">Introdução</h2>
                 <p>O cérebro é um órgão complexo, com alta diversidade celular. A regulação pós-transcricional (splicing alternativo) é crucial para essa diversidade e está ligada a doenças neurológicas.</p>
-                <p>Sabemos que o RNA e a proteína não têm uma correlação perfeita no cérebro. As técnicas atuais não permitem medir a tradução com sensibilidade a isoformas em resolução de célula única.</p>
             </div>
             <div class="image-box">
                 <img src="img/fig1.png" alt="Figura 1" class="graph-img">
@@ -72,14 +72,29 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- SLIDES DE CONTENU : PARTIE 2 (RESULTADOS I)-->
+    <!-- SLIDE : PROBLEMÁTICA                       -->
     <!-- ========================================== -->
-    <section id="slide1" class="slide">
+    <section id="slide-prob" class="slide">
         <div class="content-layout">
             <div class="text-box">
-                <h2 class="slide-title">2. Resultados I: O salto do Ribo-STAMP</h2>
+                <h2 class="slide-title">Problemática</h2>
+                <p>Sabemos que o RNA e a proteína não têm uma correlação perfeita no cérebro. As técnicas atuais não permitem medir a tradução com sensibilidade a isoformas em resolução de célula única.</p>
+                <p>Como resolver isso?</p>
+            </div>
+            <div class="image-box">
+                <img src="img/fig2.png" alt="Figura 2" class="graph-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SLIDES : RESULTADOS                        -->
+    <!-- ========================================== -->
+    <section id="slide-res1" class="slide">
+        <div class="content-layout">
+            <div class="text-box">
+                <h2 class="slide-title">Resultados: O salto do Ribo-STAMP</h2>
                 <p>Até agora vimos a tradução em célula única. Mas o grande diferencial é medir <strong>quais isoformas</strong> específicas estão sendo traduzidas.</p>
-                <p>Para isso, acoplaram o Ribo-STAMP ao sequenciamento de leitura longa (MAS-ISO-seq).</p>
             </div>
             <div class="image-box">
                 <img src="img/fig5.png" alt="Figura 5" class="graph-img">
@@ -88,12 +103,11 @@
         </div>
     </section>
 
-    <section id="slide2" class="slide">
+    <section id="slide-res2" class="slide">
         <div class="content-layout">
             <div class="text-box">
-                <h2 class="slide-title">2. Resultados I: RNA vs. Tradução</h2>
-                <p>Para a maioria dos pares de isoformas, o RNA é positivamente correlacionado.</p>
-                <p>No entanto, a tradução (EditsC) não segue o mesmo modelo. <strong>37% das pares</strong> têm uma correlação de tradução ≤ 0.</p>
+                <h2 class="slide-title">Resultados: RNA vs. Tradução</h2>
+                <p>Para a maioria dos pares de isoformas, o RNA é positivamente correlacionado. No entanto, a tradução (EditsC) não segue o mesmo modelo. <strong>37% das pares</strong> têm uma correlação de tradução ≤ 0.</p>
             </div>
             <div class="image-box">
                 <img src="img/fig5a.png" alt="Figura 5a" class="graph-img">
@@ -102,31 +116,31 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- SLIDES DE CONTENU : PARTIE 3 (RESULTADOS II E DISCUSSÃO) -->
+    <!-- SLIDE : DISCUSSÃO                          -->
     <!-- ========================================== -->
-    <section id="slide3" class="slide">
-        <div class="content-layout">
-            <div class="text-box">
-                <h2 class="slide-title">3. Resultados II: CA3 traduz mais que CA1</h2>
-                <p>CA3 tem uma taxa de tradução global basal maior que CA1.</p>
-                <p>Validado por FUNCAT e imuno-histoquímica. A maquinaria de tradução (ribossomos) é mais ativa em CA3.</p>
-            </div>
-            <div class="image-box">
-                <img src="img/fig6.png" alt="Figura 6" class="graph-img">
-            </div>
-        </div>
-    </section>
-
-    <section id="slide4" class="slide">
+    <section id="slide-disc" class="slide">
         <div class="content-layout center-content">
             <div class="text-box text-center">
-                <h2 class="slide-title">3. Resultados II: Conclusão e Impacto</h2>
+                <h2 class="slide-title">Discussão e Conclusão</h2>
                 <ul class="conclusion-list">
                     <li>Primeira vez que se mapeia tradução sensível a isoformas em célula única no cérebro.</li>
                     <li>A tradução é uma camada regulatória crucial que o scRNA-seq não captura.</li>
                     <li>Implicações para entender doenças neurológicas ligadas a splicing.</li>
                 </ul>
-                <h3 class="final-msg">Obrigado(a)! Perguntas?</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SLIDE FINAL : MERCI                        -->
+    <!-- ========================================== -->
+    <section id="slide-fin" class="slide">
+        <div class="content-layout center-content">
+            <div class="text-box text-center">
+                <h2 class="final-msg" style="font-size: 3.5rem; margin-top: 0; color: var(--burgundy);">
+                    Obrigado(a) pela atenção!
+                </h2>
+                <p style="font-size: 1.5rem; margin-top: 30px; color: var(--ink-navy);">Perguntas?</p>
             </div>
         </div>
     </section>

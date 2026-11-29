@@ -12,31 +12,39 @@ function changeSlide(slideId) {
     const headerCapa = document.getElementById('header-capa');
     const headerContent = document.getElementById('header-content');
 
+    // Si on est sur la Capa ou sur le slide Final, on cache le menu de contenu
     if (slideId === 'capa') {
         headerCapa.style.display = 'flex';
         headerContent.style.display = 'none';
+    } else if (slideId === 'slide-fin') {
+        headerCapa.style.display = 'none';
+        headerContent.style.display = 'none'; // Cache le menu sur le slide final
     } else {
         headerCapa.style.display = 'none';
         headerContent.style.display = 'flex';
     }
 
-    // 3. Gérer l'allumage des boutons du menu (3D)
+    // 3. Gérer l'allumage des boutons du menu (4 boutons)
     const btnIntro = document.getElementById('nav-btn-intro');
-    const btnRes1 = document.getElementById('nav-btn-res1');
-    const btnRes2 = document.getElementById('nav-btn-res2');
+    const btnProb = document.getElementById('nav-btn-prob');
+    const btnRes = document.getElementById('nav-btn-res');
+    const btnDisc = document.getElementById('nav-btn-disc');
 
     // Éteindre tous les boutons
     btnIntro.classList.remove('active');
-    btnRes1.classList.remove('active');
-    btnRes2.classList.remove('active');
+    btnProb.classList.remove('active');
+    btnRes.classList.remove('active');
+    btnDisc.classList.remove('active');
 
     // Allumer le bon bouton selon la slide
     if (slideId === 'slide-intro') {
         btnIntro.classList.add('active');
-    } else if (slideId === 'slide1' || slideId === 'slide2') {
-        btnRes1.classList.add('active');
-    } else if (slideId === 'slide3' || slideId === 'slide4') {
-        btnRes2.classList.add('active');
+    } else if (slideId === 'slide-prob') {
+        btnProb.classList.add('active');
+    } else if (slideId === 'slide-res1' || slideId === 'slide-res2') {
+        btnRes.classList.add('active');
+    } else if (slideId === 'slide-disc') {
+        btnDisc.classList.add('active');
     }
 }
 
