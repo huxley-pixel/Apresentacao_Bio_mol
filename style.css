@@ -1,0 +1,368 @@
+/* --- PALETTE DE COULEURS --- */
+:root {
+    --stone-gray: #E7E3DC;
+    --ink-navy: #14213D;
+    --burgundy: #7A1F2B;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--stone-gray);
+    color: var(--ink-navy);
+    font-family: 'Inter', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- GESTION DES EN-TÊTES --- */
+.site-header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 25px 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.capa-header {
+    background: linear-gradient(to bottom, rgba(231, 227, 220, 1) 0%, rgba(231, 227, 220, 0.8) 70%, rgba(231, 227, 220, 0) 100%);
+}
+
+.content-header {
+    justify-content: center;
+    padding: 30px 50px;
+}
+
+/* --- LOGOS ET TITRES DES INSTITUTIONS --- */
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 45%;
+}
+
+.left-logo {
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.right-logo {
+    justify-content: flex-end;
+    text-align: right;
+}
+
+.logo-icon {
+    height: 75px;
+    width: auto;
+    object-fit: contain;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--ink-navy);
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+/* --- MENU --- */
+.main-nav {
+    display: flex;
+    gap: 40px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--ink-navy);
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.3s;
+    letter-spacing: 0.5px;
+}
+
+.main-nav a:hover {
+    color: var(--burgundy);
+}
+
+/* --- SYSTÈME DE SLIDES --- */
+.slide {
+    display: none;
+    width: 100%;
+    height: 100vh;
+    padding: 120px 80px 50px 80px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.6s ease-out;
+    position: relative;
+}
+
+.slide.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- PAGE DE GARDE (CAPA) --- */
+#capa {
+    position: relative;
+    text-align: center;
+    justify-content: center;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--stone-gray);
+    background-image: 
+        radial-gradient(ellipse at 0% 0%, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 60%),
+        radial-gradient(ellipse at 100% 100%, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 60%),
+        radial-gradient(ellipse at 50% 50%, rgba(231,227,220,0) 40%, rgba(210,205,195,0.3) 100%);
+}
+
+.capa-content {
+    margin-top: 40px;
+    z-index: 10;
+}
+
+.capa-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.8rem;
+    font-weight: 400;
+    color: var(--ink-navy);
+    line-height: 1.15;
+    max-width: 950px;
+    margin: 0 auto 20px auto;
+}
+
+.capa-content .subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    color: var(--ink-navy);
+    opacity: 0.8;
+    margin-bottom: 80px;
+}
+
+/* --- BOUTONS D'INFORMATION --- */
+.action-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-burgundy {
+    background-color: var(--burgundy);
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(122, 31, 43, 0.2);
+}
+
+.btn-burgundy:hover {
+    background-color: #601822;
+    transform: translateY(-2px);
+}
+
+.btn-beige {
+    background-color: transparent;
+    color: var(--ink-navy);
+    border: 1px solid var(--ink-navy);
+}
+
+.btn-beige:hover {
+    background-color: var(--white);
+    transform: translateY(-2px);
+}
+
+/* --- SLIDES DE CONTENU --- */
+.content-layout {
+    display: flex;
+    width: 100%;
+    max-width: 1300px;
+    gap: 60px;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+}
+
+.text-box {
+    flex: 1;
+}
+
+.text-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: var(--ink-navy);
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+.text-box p {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.image-box {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.graph-img {
+    max-width: 100%;
+    max-height: 65vh;
+    background-color: var(--white);
+    padding: 10px;
+    border-radius: 4px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+.source {
+    margin-top: 15px;
+    font-size: 0.85rem;
+    color: #666;
+    font-style: italic;
+}
+
+.center-content {
+    justify-content: center;
+}
+
+.text-center {
+    text-align: center;
+    max-width: 800px;
+}
+
+.conclusion-list {
+    text-align: left;
+    margin: 30px auto;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    display: inline-block;
+}
+
+.final-msg {
+    font-family: 'Playfair Display', serif;
+    color: var(--burgundy);
+    font-size: 2rem;
+    margin-top: 40px;
+    font-weight: 400;
+}
+
+/* --- BOUTON FLOTTANT ANIMÉ --- */
+.floating-next-btn {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    width: 60px;
+    height: 60px;
+    background-color: var(--burgundy);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(122, 31, 43, 0.4);
+    transition: all 0.3s ease;
+    z-index: 100;
+    animation: pulse 2s infinite;
+}
+
+.floating-next-btn svg {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.3s;
+}
+
+.floating-next-btn:hover {
+    background-color: var(--ink-navy);
+    transform: scale(1.1);
+}
+
+.floating-next-btn:hover svg {
+    transform: translateX(4px);
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(122, 31, 43, 0.5); }
+    70% { box-shadow: 0 0 0 15px rgba(122, 31, 43, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(122, 31, 43, 0); }
+}
+
+/* =========================================
+   FILIGRANES DE LA CAPA (RIBOSSOMES, ARN)
+   ========================================= */
+
+/* ARN messager (brin en tire-bouchon) en haut à droite */
+#capa::before {
+    content: "";
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 600px;
+    height: 600px;
+    /* Dessin d'un ARN messager enroulé avec des codons */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="%237A1F2B" stroke-width="1.5" stroke-linecap="round"><path d="M10,90 Q40,70 30,50 T40,10"/><path d="M90,90 Q60,70 70,50 T60,10"/><path d="M25,80 L75,80"/><path d="M20,65 L80,65"/><path d="M30,50 L70,50"/><path d="M25,35 L75,35"/><path d="M30,20 L70,20"/><path d="M35,5 L65,5"/><circle cx="50" cy="40" r="4"/><circle cx="50" cy="65" r="4"/></svg>');
+    background-repeat: no-repeat;
+    opacity: 0.12;
+    z-index: 0; 
+    pointer-events: none;
+    transform: rotate(15deg);
+    filter: blur(1px);
+}
+
+/* Ribosomes (Sous-unités grandes et petites) en bas à gauche */
+#capa::after {
+    content: "";
+    position: absolute;
+    bottom: -80px;
+    left: -80px;
+    width: 500px;
+    height: 500px;
+    /* Dessins de plusieurs ribosomes et nucléotides libres */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="none" stroke="%2314213D" stroke-width="1" opacity="0.7"><ellipse cx="30" cy="30" rx="12" ry="8"/><ellipse cx="35" cy="40" rx="8" ry="5"/><path d="M25,28 L35,28 M25,32 L35,32"/><ellipse cx="70" cy="60" rx="10" ry="6"/><ellipse cx="75" cy="68" rx="6" ry="4"/><path d="M65,58 L75,58"/></g><g fill="%2314213D" opacity="0.5"><circle cx="50" cy="20" r="2"/><circle cx="60" cy="40" r="1.5"/><circle cx="20" cy="60" r="2.5"/><circle cx="80" cy="30" r="1"/><circle cx="10" cy="90" r="2"/></g></svg>');
+    background-size: 250px 250px;
+    opacity: 0.10; 
+    z-index: 0; 
+    pointer-events: none;
+    filter: blur(0.5px);
+}

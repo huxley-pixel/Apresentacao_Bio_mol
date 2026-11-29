@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seminário - Biologia Molecular</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- EN-TÊTE POUR LA CAPA (Com logos) -->
+    <header class="site-header capa-header" id="header-capa">
+        <div class="logo-container left-logo">
+            <img src="img/logo-ufpa.png" alt="Logo UFPA" class="logo-icon">
+            <div class="logo-text">
+                <span class="logo-title">UNIVERSIDADE FEDERAL DO PARÁ</span>
+            </div>
+        </div>
+        
+        <div class="logo-container right-logo">
+            <div class="logo-text">
+                <span class="logo-title">PÓS-GRADUAÇÃO EM GENÉTICA E BIOLOGIA MOLECULAR</span>
+            </div>
+            <img src="img/logo-ppgbm.png" alt="PPGBM" class="logo-icon">
+        </div>
+    </header>
+
+    <!-- EN-TÊTE POUR LES AUTRES SLIDES (Sans logos, menu centré) -->
+    <header class="site-header content-header" id="header-content">
+        <nav class="main-nav">
+            <a href="#" onclick="changeSlide('capa')">Início</a>
+            <a href="#" onclick="changeSlide('slide1')">Isoformas</a>
+            <a href="#" onclick="changeSlide('slide2')">RNA vs Tradução</a>
+            <a href="#" onclick="changeSlide('slide3')">CA1 vs CA3</a>
+            <a href="#" onclick="changeSlide('slide4')">Conclusão</a>
+        </nav>
+    </header>
+
+    <!-- SLIDE 1 : CAPA -->
+    <section id="capa" class="slide active">
+        <div class="hero-background"></div>
+
+        <div class="capa-content">
+            <h1>Single-cell and isoform-specific translational profiling of the mouse brain</h1>
+            <p class="subtitle">Seminário de Biologia Molecular</p>
+            
+            <div class="action-buttons">
+                <button class="btn btn-burgundy">
+                    Bruna Oliveira, Pedro Lucas, Meylriade Huxley
+                </button>
+                <button class="btn btn-beige">
+                    Prof. Dr. Leandro Magalhães
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDES DE CONTENU -->
+    <section id="slide1" class="slide">
+        <div class="content-layout">
+            <div class="text-box">
+                <h2>O salto do Ribo-STAMP</h2>
+                <p>Até agora vimos a tradução em célula única. Mas o grande diferencial é medir <strong>quais isoformas</strong> específicas estão sendo traduzidas.</p>
+                <p>Para isso, acoplaram o Ribo-STAMP ao sequenciamento de leitura longa (MAS-ISO-seq).</p>
+            </div>
+            <div class="image-box">
+                <img src="img/fig5.png" alt="Figura 5" class="graph-img">
+                <span class="source">Fonte: Nature (2026)</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="slide2" class="slide">
+        <div class="content-layout">
+            <div class="text-box">
+                <h2>RNA vs. Tradução</h2>
+                <p>Para a maioria dos pares de isoformas, o RNA é positivamente correlacionado.</p>
+                <p>No entanto, a tradução (EditsC) não segue o mesmo modelo. <strong>37% das pares</strong> têm uma correlação de tradução ≤ 0.</p>
+            </div>
+            <div class="image-box">
+                <img src="img/fig5a.png" alt="Figura 5a" class="graph-img">
+            </div>
+        </div>
+    </section>
+
+    <section id="slide3" class="slide">
+        <div class="content-layout">
+            <div class="text-box">
+                <h2>CA3 traduz mais que CA1</h2>
+                <p>CA3 tem uma taxa de tradução global basal maior que CA1.</p>
+                <p>Validado por FUNCAT e imuno-histoquímica. A maquinaria de tradução (ribossomos) é mais ativa em CA3.</p>
+            </div>
+            <div class="image-box">
+                <img src="img/fig6.png" alt="Figura 6" class="graph-img">
+            </div>
+        </div>
+    </section>
+
+    <section id="slide4" class="slide">
+        <div class="content-layout center-content">
+            <div class="text-box text-center">
+                <h2>Conclusão e Impacto</h2>
+                <ul class="conclusion-list">
+                    <li>Primeira vez que se mapeia tradução sensível a isoformas em célula única no cérebro.</li>
+                    <li>A tradução é uma camada regulatória crucial que o scRNA-seq não captura.</li>
+                    <li>Implicações para entender doenças neurológicas ligadas a splicing.</li>
+                </ul>
+                <h3 class="final-msg">Obrigado(a)! Perguntas?</h3>
+            </div>
+        </div>
+    </section>
+
+    <button class="floating-next-btn" onclick="nextSlide()" title="Próximo Slide">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
