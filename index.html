@@ -132,20 +132,26 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- SLIDE FINAL : MERCI                        -->
+    <!-- SLIDE FINAL : DIALOGUE HUMORISTIQUE        -->
     <!-- ========================================== -->
     <section id="slide-fin" class="slide">
-        <div class="content-layout center-content">
-            <div class="text-box text-center">
-                <h2 class="final-msg" style="font-size: 3.5rem; margin-top: 0; color: var(--burgundy);">
-                    Obrigado(a) pela atenção!
-                </h2>
-                <p style="font-size: 1.5rem; margin-top: 30px; color: var(--ink-navy);">Perguntas?</p>
+        <div class="chat-container">
+            <div class="chat-bubble bubble-left">
+                <p>Perguntas?</p>
+            </div>
+            
+            <div class="chat-bubble bubble-right">
+                <p>Por melhor que sim... não.</p>
+            </div>
+            
+            <div class="chat-final">
+                <h2>Obrigado pela atenção!</h2>
             </div>
         </div>
     </section>
 
-    <button class="floating-next-btn" onclick="nextSlide()" title="Próximo Slide">
+    <!-- Le bouton flottant -->
+    <button class="floating-next-btn" id="next-btn" onclick="handleNextBtn()" title="Próximo Slide">
         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
