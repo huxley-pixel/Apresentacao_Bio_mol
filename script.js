@@ -19,11 +19,29 @@ function changeSlide(slideId) {
         headerCapa.style.display = 'none';
         headerContent.style.display = 'flex';
     }
+
+    // 3. Gérer l'allumage des boutons du menu (3D)
+    const btnIntro = document.getElementById('nav-btn-intro');
+    const btnRes1 = document.getElementById('nav-btn-res1');
+    const btnRes2 = document.getElementById('nav-btn-res2');
+
+    // Éteindre tous les boutons
+    btnIntro.classList.remove('active');
+    btnRes1.classList.remove('active');
+    btnRes2.classList.remove('active');
+
+    // Allumer le bon bouton selon la slide
+    if (slideId === 'slide-intro') {
+        btnIntro.classList.add('active');
+    } else if (slideId === 'slide1' || slideId === 'slide2') {
+        btnRes1.classList.add('active');
+    } else if (slideId === 'slide3' || slideId === 'slide4') {
+        btnRes2.classList.add('active');
+    }
 }
 
 // Initialisation au chargement de la page
 document.addEventListener('DOMContentLoaded', () => {
-    // On s'assure que l'en-tête de contenu est caché au départ
     document.getElementById('header-content').style.display = 'none';
 });
 

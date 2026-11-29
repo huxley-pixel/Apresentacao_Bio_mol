@@ -26,14 +26,12 @@
         </div>
     </header>
 
-    <!-- EN-TÊTE POUR LES AUTRES SLIDES (Sans logos, menu centré) -->
+    <!-- EN-TÊTE POUR LES AUTRES SLIDES (Menu 3 boutons) -->
     <header class="site-header content-header" id="header-content">
         <nav class="main-nav">
-            <a href="#" onclick="changeSlide('capa')">Início</a>
-            <a href="#" onclick="changeSlide('slide1')">Isoformas</a>
-            <a href="#" onclick="changeSlide('slide2')">RNA vs Tradução</a>
-            <a href="#" onclick="changeSlide('slide3')">CA1 vs CA3</a>
-            <a href="#" onclick="changeSlide('slide4')">Conclusão</a>
+            <button id="nav-btn-intro" class="nav-btn" onclick="changeSlide('slide-intro')">1. Introdução e Problemática</button>
+            <button id="nav-btn-res1" class="nav-btn" onclick="changeSlide('slide1')">2. Resultados I</button>
+            <button id="nav-btn-res2" class="nav-btn" onclick="changeSlide('slide3')">3. Resultados II e Discussão</button>
         </nav>
     </header>
 
@@ -56,11 +54,30 @@
         </div>
     </section>
 
-    <!-- SLIDES DE CONTENU -->
+    <!-- ========================================== -->
+    <!-- SLIDES DE CONTENU : PARTIE 1 (INTRODUÇÃO)  -->
+    <!-- ========================================== -->
+    <section id="slide-intro" class="slide">
+        <div class="content-layout">
+            <div class="text-box">
+                <h2 class="slide-title">1. Introdução e Problemática</h2>
+                <p>O cérebro é um órgão complexo, com alta diversidade celular. A regulação pós-transcricional (splicing alternativo) é crucial para essa diversidade e está ligada a doenças neurológicas.</p>
+                <p>Sabemos que o RNA e a proteína não têm uma correlação perfeita no cérebro. As técnicas atuais não permitem medir a tradução com sensibilidade a isoformas em resolução de célula única.</p>
+            </div>
+            <div class="image-box">
+                <img src="img/fig1.png" alt="Figura 1" class="graph-img">
+                <span class="source">Fonte: Nature (2026)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SLIDES DE CONTENU : PARTIE 2 (RESULTADOS I)-->
+    <!-- ========================================== -->
     <section id="slide1" class="slide">
         <div class="content-layout">
             <div class="text-box">
-                <h2>O salto do Ribo-STAMP</h2>
+                <h2 class="slide-title">2. Resultados I: O salto do Ribo-STAMP</h2>
                 <p>Até agora vimos a tradução em célula única. Mas o grande diferencial é medir <strong>quais isoformas</strong> específicas estão sendo traduzidas.</p>
                 <p>Para isso, acoplaram o Ribo-STAMP ao sequenciamento de leitura longa (MAS-ISO-seq).</p>
             </div>
@@ -74,7 +91,7 @@
     <section id="slide2" class="slide">
         <div class="content-layout">
             <div class="text-box">
-                <h2>RNA vs. Tradução</h2>
+                <h2 class="slide-title">2. Resultados I: RNA vs. Tradução</h2>
                 <p>Para a maioria dos pares de isoformas, o RNA é positivamente correlacionado.</p>
                 <p>No entanto, a tradução (EditsC) não segue o mesmo modelo. <strong>37% das pares</strong> têm uma correlação de tradução ≤ 0.</p>
             </div>
@@ -84,10 +101,13 @@
         </div>
     </section>
 
+    <!-- ========================================== -->
+    <!-- SLIDES DE CONTENU : PARTIE 3 (RESULTADOS II E DISCUSSÃO) -->
+    <!-- ========================================== -->
     <section id="slide3" class="slide">
         <div class="content-layout">
             <div class="text-box">
-                <h2>CA3 traduz mais que CA1</h2>
+                <h2 class="slide-title">3. Resultados II: CA3 traduz mais que CA1</h2>
                 <p>CA3 tem uma taxa de tradução global basal maior que CA1.</p>
                 <p>Validado por FUNCAT e imuno-histoquímica. A maquinaria de tradução (ribossomos) é mais ativa em CA3.</p>
             </div>
@@ -100,7 +120,7 @@
     <section id="slide4" class="slide">
         <div class="content-layout center-content">
             <div class="text-box text-center">
-                <h2>Conclusão e Impacto</h2>
+                <h2 class="slide-title">3. Resultados II: Conclusão e Impacto</h2>
                 <ul class="conclusion-list">
                     <li>Primeira vez que se mapeia tradução sensível a isoformas em célula única no cérebro.</li>
                     <li>A tradução é uma camada regulatória crucial que o scRNA-seq não captura.</li>
