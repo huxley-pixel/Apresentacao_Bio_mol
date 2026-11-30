@@ -340,10 +340,9 @@ body {
 }
 
 /* =========================================
-   FILIGRANES DE LA CAPA (EFFET DE FLOTTEMENT ACCENTUÉ)
+   FILIGRANES DE LA CAPA (ADN)
    ========================================= */
 
-/* Mouvement de 40px vers le haut, 10px sur le côté et zoom de 5% */
 @keyframes float {
     0% { transform: translate(0px, 0px) scale(1); }
     50% { transform: translate(10px, -40px) scale(1.05); }
@@ -365,10 +364,7 @@ body {
     filter: blur(1px) grayscale(100%);
     z-index: 0; 
     pointer-events: none;
-    
-    /* Application de l'animation */
     animation: float 7s ease-in-out infinite;
-    
     mask-image: radial-gradient(circle, black 50%, transparent 100%);
     -webkit-mask-image: radial-gradient(circle, black 50%, transparent 100%);
 }
@@ -386,6 +382,43 @@ body {
     z-index: 0; 
     pointer-events: none;
     filter: blur(0.5px);
+}
+
+/* =========================================
+   FILIGRANES DO SLIDE 1 (IMAGENS SOLTAS)
+   ========================================= */
+
+/* Imagem solta do Ribo-STAMP, abaixo do texto */
+.imagem-solta-ribostamp {
+    position: absolute;
+    bottom: -80px; 
+    left: 0; 
+    width: 350px;
+    height: 350px;
+    background-image: url('img/icone-ribostamp.png'); 
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.6; 
+    z-index: 1;
+    pointer-events: none; 
+}
+
+/* Imagem solta do Long-read, na lateral direita */
+.imagem-solta-longread {
+    position: absolute;
+    top: 50%;
+    right: -30%; 
+    transform: translateY(-50%);
+    width: 350px;
+    height: 350px;
+    background-image: url('img/icone-longread.png'); 
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.5; 
+    z-index: 1;
+    pointer-events: none;
 }
 
 /* =========================================

@@ -24,7 +24,7 @@ function changeSlide(slideId) {
         headerContent.style.display = 'flex';
     }
 
-    // Réinitialiser le bouton flottant si on n'est pas sur le dernier slide
+    // Réinitialiser le bouton flottant
     if (slideId !== 'slide-fin') {
         nextBtn.style.display = 'flex';
         nextBtn.classList.remove('btn-explode');
@@ -45,17 +45,17 @@ function changeSlide(slideId) {
         btnIntro.classList.add('active');
     } else if (slideId === 'slide-prob') {
         btnProb.classList.add('active');
-    } else if (slideId === 'slide-res1' || slideId === 'slide-res2') {
+    } 
+    else if (slideId === 'slide-res1' || slideId === 'slide-res2' || slideId === 'slide-res3' || slideId === 'slide-res4') {
         btnRes.classList.add('active');
-    } else if (slideId === 'slide-disc') {
+    } 
+    else if (slideId === 'slide-res5' || slideId === 'slide-res6' || slideId === 'slide-res7' || slideId === 'slide-res8') {
         btnDisc.classList.add('active');
     }
 
-    // 4. DÉCLENCHEMENT AUTOMATIQUE DE L'EXPLOSION SUR LE DERNIER SLIDE
+    // 4. Explosion automatique sur le dernier slide
     if (slideId === 'slide-fin') {
-        // On attend 4,5 secondes (le temps que le message de remerciement apparaisse)
         setTimeout(() => {
-            // On vérifie qu'on est toujours sur le dernier slide au cas où on aurait changé de page entre temps
             if (document.getElementById('slide-fin').classList.contains('active')) {
                 nextBtn.classList.add('btn-explode');
                 createConfetti(nextBtn);
@@ -64,16 +64,14 @@ function changeSlide(slideId) {
                     nextBtn.style.display = 'none';
                 }, 400);
             }
-        }, 4500); // Délai en millisecondes (4500 = 4.5 secondes)
+        }, 4500); 
     }
 }
 
-// Initialisation au chargement de la page
 document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('header-content').style.display = 'none';
 });
 
-// Fonction pour le bouton flottant (si on clique dessus avant la fin du minuteur)
 function handleNextBtn() {
     const slides = Array.from(document.querySelectorAll('.slide'));
     const currentSlide = document.querySelector('.slide.active');
@@ -81,7 +79,6 @@ function handleNextBtn() {
     const nextBtn = document.getElementById('next-btn');
 
     if (currentSlide.id === 'slide-fin') {
-        // Si on clique manuellement, on déclenche l'explosion tout de suite
         nextBtn.classList.add('btn-explode');
         createConfetti(nextBtn);
         setTimeout(() => {
@@ -95,7 +92,6 @@ function handleNextBtn() {
     }
 }
 
-// Navigation avec le clavier (flèches)
 document.addEventListener('keydown', function(event) {
     const slides = Array.from(document.querySelectorAll('.slide'));
     const currentSlide = document.querySelector('.slide.active');
@@ -109,7 +105,6 @@ document.addEventListener('keydown', function(event) {
     }
 });
 
-// --- FONCTION DE CRÉATION DES CONFETTIS ---
 function createConfetti(element) {
     const colors = ['#7A1F2B', '#14213D', '#E7E3DC', '#ffffff'];
     const rect = element.getBoundingClientRect();
