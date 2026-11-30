@@ -32,7 +32,6 @@
             <button id="nav-btn-intro" class="nav-btn" onclick="changeSlide('slide-intro')">Introdução</button>
             <button id="nav-btn-prob" class="nav-btn" onclick="changeSlide('slide-prob')">Problemática</button>
             <button id="nav-btn-res" class="nav-btn" onclick="changeSlide('slide-res1')">Resultados</button>
-            <!-- CORREÇÃO AQUI: O botão Discussão agora chama o slide-res5 -->
             <button id="nav-btn-disc" class="nav-btn" onclick="changeSlide('slide-res5')">Discussão</button>
         </nav>
     </header>
@@ -119,20 +118,26 @@
     </section>
 
     <!-- Slide 2 (Partie 3) -->
-    <section id="slide-res2" class="slide">
-        <div class="content-layout">
-            <div class="text-box">
-                <h2 class="slide-title">Isoformas: O RNA não conta a história toda</h2>
-                <ul class="conclusion-list" style="font-size: 1.15rem;">
-                    <li><strong>Nível do RNA:</strong> Alta correlação entre as isoformas do mesmo gene.</li>
-                    <li><strong>Nível da Tradução:</strong> O mesmo não acontece.</li>
-                    <li><strong>Dado principal:</strong> <span style="color: var(--burgundy); font-weight: bold;">37% dos pares de isoformas</span> têm correlação de tradução ≤ 0.</li>
-                    <li><strong>Mensagem:</strong> A célula transcreve várias versões, mas escolhe qual traduzir.</li>
+    <section id="slide-res2" class="slide" style="padding: 78px 55px 30px;">
+        <div class="content-layout" style="gap: 20px; align-items: stretch;">
+            <!-- Texte et figure 5b à gauche -->
+            <div class="text-box" style="flex: 1.43; min-width: 0; display: flex; flex-direction: column;">
+                <h2 class="slide-title" style="font-size: clamp(1.5rem, 2.7vw, 2.2rem); margin-bottom: 18px; padding: 10px 24px; align-self: flex-start;">Comparando os pares de isoformas</h2>
+                <ul class="conclusion-list" style="display: block; font-size: clamp(0.85rem, 1.45vw, 1.1rem); line-height: 1.45; margin: 10px 0 30px 20px;">
+                    <li><strong>Nível de RNA:</strong> Alta correlação.</li>
+                    <li><strong>Nível da tradução:</strong> Correlação variável, sendo que <span style="color: var(--burgundy); font-weight: bold;">37% dos pares de isoformas</span> apresentam correlação ≤ 0.</li>
+                    <li><strong>O papel dos íntrons retidos:</strong> Muitas dessas isoformas mantêm íntrons e não são traduzidas.</li>
                 </ul>
+                <div style="display: flex; flex-direction: column; align-items: flex-start; width: 100%; margin-top: auto;">
+                    <img src="img/fig5b.png" alt="Figura 5b" class="graph-img" style="width: 100%; height: auto; max-height: 28vh; object-fit: contain; padding: 4px;">
+                    <span class="source" style="margin-top: 8px;">Fonte: Nature (2026) - Fig. 5b</span>
+                </div>
             </div>
-            <div class="image-box">
-                <img src="img/fig5a.png" alt="Figura 5a" class="graph-img">
-                <span class="source">Fonte: Nature (2026) - Fig. 5a</span>
+
+            <!-- Figure 5a à droite -->
+            <div class="image-box" style="flex: 1; min-width: 0; justify-content: flex-end; padding-top: 24px;">
+                <img src="img/fig5a.png" alt="Figura 5a" class="graph-img" style="width: 100%; height: auto; max-height: 68vh; object-fit: contain; padding: 4px;">
+                <span class="source" style="margin-top: 8px;">Fonte: Nature (2026) - Fig. 5a</span>
             </div>
         </div>
     </section>
