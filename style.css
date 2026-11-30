@@ -557,3 +557,51 @@ body {
 /* Introdução: ligação entre cérebro e splicing alternativo */
 #slide-intro .intro-flow h3 { transform: translate(-11vw, -6.5vh); }
 #slide-intro .intro-flow .intro-link-arrow { left:calc(50% - 11vw); margin-bottom:clamp(36px,8vh,75px); }
+
+/* Capa: identificação institucional centralizada */
+#header-capa { display: grid; grid-template-columns: 1fr minmax(0, 5fr) 1fr; align-items: center; gap: clamp(12px, 2vw, 32px); padding: clamp(12px, 2.5vh, 24px) clamp(24px, 4vw, 60px); }
+#header-capa .logo-icon { height: clamp(48px, 10vh, 85px); max-width: 100%; }
+#header-capa .logo-icon:first-child { justify-self: start; }
+#header-capa .logo-icon:last-child { justify-self: end; }
+#header-capa .institutional-heading { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 7px; color: var(--ink-navy); font-family: 'Inter', sans-serif; }
+#header-capa .institution-university { font-size: clamp(12px, 1.35vw, 20px); font-weight: 600; letter-spacing: .12em; line-height: 1.35; }
+#header-capa .institution-program { font-size: clamp(11px, 1.15vw, 17px); font-weight: 400; line-height: 1.4; }
+#header-capa .institutional-heading::after { content: ''; display: block; width: clamp(70px, 9vw, 120px); height: 2px; background: var(--burgundy); margin-top: 5px; }
+
+/* Mantém a grade quando a navegação restaura a capa com display:flex. */
+#header-capa:not([style*="display: none"]) { display: grid !important; }
+
+/* Capa: cápsulas originais, dispostas em duas linhas como na proposta aprovada. */
+#capa .action-buttons {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: clamp(10px, 2vh, 18px);
+    margin-top: 0;
+}
+#capa .capa-content .subtitle {
+    margin-bottom: clamp(24px, 6vh, 55px);
+}
+#capa .action-buttons .btn {
+    max-width: 100%;
+    white-space: normal;
+}
+
+/* Capa — composição fiel à simulação aprovada (referência 800 × 450). */
+#header-capa {padding: 5.3vh 4.5vw 0; gap: 1vw; background: transparent;}
+#header-capa .logo-icon {height: 14.2vh;}
+#header-capa .institutional-heading {gap: .65vh;}
+#header-capa .institution-university {font-size: min(1.875vw, 3.33vh); letter-spacing: .13em;}
+#header-capa .institution-institute {font-size: min(1.625vw, 2.89vh); line-height: 1.3;}
+#header-capa .institution-program {font-size: min(1.5vw, 2.67vh); line-height: 1.3;}
+#header-capa .institutional-heading::after {width: 15vw; margin-top: 2.4vh;}
+#capa .capa-content {position:absolute; inset:0; margin:0; width:100%; height:100%; pointer-events:none;}
+#capa .capa-content .subtitle {position:absolute; top:29.1%; width:100%; margin:0; color:var(--burgundy); opacity:1; font-size:min(1.375vw,2.44vh); letter-spacing:.22em; line-height:1.3;}
+#capa .capa-content h1 {position:absolute; top:34.4%; left:50%; transform:translateX(-50%); width:82%; max-width:none; margin:0; font-size:min(3.625vw,6.44vh); font-weight:700; line-height:1.24;}
+#capa .cover-reference {position:absolute; top:60.2%; width:100%; color:var(--burgundy); font:italic min(2vw,3.55vh) Georgia,serif;}
+#capa .action-buttons {position:absolute; top:68.65%; left:50%; transform:translateX(-50%); width:70%; margin:0; gap:2.2vh;}
+#capa .cover-students, #capa .cover-teacher {border:1.5px solid var(--ink-navy); border-radius:999px; background:var(--stone-gray); color:var(--ink-navy); display:flex; align-items:center; justify-content:center;}
+#capa .cover-students {width:75%; height:13.1vh; flex-direction:column; gap:1.5vh; font-size:min(1.625vw,2.89vh);}
+#capa .cover-students span {color:var(--burgundy); font-size:min(1.25vw,2.22vh); font-weight:700; letter-spacing:.16em;}
+#capa .cover-teacher {width:55.4%; height:7.1vh; gap:.35em; font-size:min(1.5vw,2.67vh);}
+#capa .cover-teacher strong {color:var(--burgundy);}
+#capa .cover-place {position:absolute; bottom:2.5%; width:100%; font-size:min(1.25vw,2.22vh); letter-spacing:.15em;}
