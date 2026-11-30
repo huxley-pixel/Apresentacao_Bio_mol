@@ -605,3 +605,29 @@ body {
 #capa .cover-teacher {width:55.4%; height:7.1vh; gap:.35em; font-size:min(1.5vw,2.67vh);}
 #capa .cover-teacher strong {color:var(--burgundy);}
 #capa .cover-place {position:absolute; bottom:2.5%; width:100%; font-size:min(1.25vw,2.22vh); letter-spacing:.15em;}
+
+
+/* Estados traducionais — dois slides adicionais do integrante 2 */
+.estados-traducionais .estados-pair,
+.estados-traducionais .estados-wide {
+    display: grid;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+}
+.estados-traducionais .estados-pair {
+    grid-template-columns: 1fr 1.15fr;
+    gap: clamp(24px, 5vw, 80px);
+    max-width: 1100px;
+}
+.estados-traducionais .estados-wide {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 1250px;
+}
+.estados-traducionais figure {height: 100%; overflow: hidden;}
+.estados-traducionais figure img {max-height: calc(100% - 24px); max-width: 100%; object-fit: contain;}
+#slide-colega10 figure:nth-child(2) img {width: 100%; height: auto;}
+#slide-colega11 .estados-wide img {width: 100%; height: auto;}
+#slide-colega11 .estados-subtitle {color: var(--ink-navy); font-size: clamp(18px, 2.2vw, 30px); text-align: center; flex-shrink: 0;}
