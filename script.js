@@ -46,7 +46,7 @@ function changeSlide(slideId) {
     } else if (slideId === 'slide-prob' || slideId === 'slide-obj') {
         btnProb.classList.add('active');
     } 
-    else if (slideId === 'slide-res1' || slideId === 'slide-res2' || slideId === 'slide-res3' || slideId === 'slide-res4' || slideId === 'slide-res5' || slideId === 'slide-res6' || slideId === 'slide-res7') {
+    else if (slideId.startsWith('slide-colega') || slideId === 'slide-res1' || slideId === 'slide-res2' || slideId === 'slide-res3' || slideId === 'slide-res4' || slideId === 'slide-res5' || slideId === 'slide-res6' || slideId === 'slide-res7') {
         btnRes.classList.add('active');
     } 
     else if (slideId === 'slide-res8') {
