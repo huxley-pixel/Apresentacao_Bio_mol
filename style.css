@@ -553,3 +553,7 @@ body {
 .colega-bottom {flex-shrink:0;border-top:1px solid #c9c3b9;padding-top:8px;width:90%;}
 .colega-bottom ul {display:flex;justify-content:space-around;gap:35px;}
 .colega-copy p {text-align:center;font-size:1.4em;}
+
+/* Introdução: ligação entre cérebro e splicing alternativo */
+#slide-intro .intro-flow h3 { transform: translate(-11vw, -6.5vh); }
+#slide-intro .intro-flow .intro-link-arrow { left:calc(50% - 11vw); margin-bottom:clamp(36px,8vh,75px); }
