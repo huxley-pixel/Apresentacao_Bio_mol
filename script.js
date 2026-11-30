@@ -1,4 +1,3 @@
-
 function changeSlide(slideId) {
     // 1. Gérer l'affichage des slides
     const slides = document.querySelectorAll('.slide');
@@ -19,7 +18,7 @@ function changeSlide(slideId) {
         headerContent.style.display = 'none';
     } else if (slideId === 'slide-fin') {
         headerCapa.style.display = 'none';
-        headerContent.style.display = 'none';
+        headerContent.style.display = 'none'; 
     } else {
         headerCapa.style.display = 'none';
         headerContent.style.display = 'flex';
@@ -44,19 +43,13 @@ function changeSlide(slideId) {
 
     if (slideId === 'slide-intro') {
         btnIntro.classList.add('active');
-    } else if (slideId === 'slide-prob') {
+    } else if (slideId === 'slide-prob' || slideId === 'slide-obj') {
         btnProb.classList.add('active');
-    } else if (
-        slideId === 'slide-res1' ||
-        slideId === 'slide-res2' ||
-        slideId === 'slide-res3' ||
-        slideId === 'slide-res4' ||
-        slideId === 'slide-res5' ||
-        slideId === 'slide-res6' ||
-        slideId === 'slide-res7'
-    ) {
+    } 
+    else if (slideId === 'slide-res1' || slideId === 'slide-res2' || slideId === 'slide-res3' || slideId === 'slide-res4' || slideId === 'slide-res5' || slideId === 'slide-res6' || slideId === 'slide-res7') {
         btnRes.classList.add('active');
-    } else if (slideId === 'slide-res8') {
+    } 
+    else if (slideId === 'slide-res8') {
         btnDisc.classList.add('active');
     }
 
@@ -66,12 +59,12 @@ function changeSlide(slideId) {
             if (document.getElementById('slide-fin').classList.contains('active')) {
                 nextBtn.classList.add('btn-explode');
                 createConfetti(nextBtn);
-
+                
                 setTimeout(() => {
                     nextBtn.style.display = 'none';
                 }, 400);
             }
-        }, 4500);
+        }, 4500); 
     }
 }
 
@@ -88,11 +81,11 @@ function handleNextBtn() {
     if (currentSlide.id === 'slide-fin') {
         nextBtn.classList.add('btn-explode');
         createConfetti(nextBtn);
-
         setTimeout(() => {
             nextBtn.style.display = 'none';
         }, 400);
-    } else if (currentIndex < slides.length - 1) {
+    } 
+    else if (currentIndex < slides.length - 1) {
         changeSlide(slides[currentIndex + 1].id);
     } else {
         changeSlide(slides[0].id);
@@ -106,7 +99,8 @@ document.addEventListener('keydown', function(event) {
 
     if (event.key === 'ArrowRight') {
         handleNextBtn();
-    } else if (event.key === 'ArrowLeft' && currentIndex > 0) {
+    } 
+    else if (event.key === 'ArrowLeft' && currentIndex > 0) {
         changeSlide(slides[currentIndex - 1].id);
     }
 });
@@ -120,11 +114,11 @@ function createConfetti(element) {
     for (let i = 0; i < 50; i++) {
         const confetti = document.createElement('div');
         confetti.classList.add('confetti');
-
+        
         confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
         confetti.style.left = `${centerX}px`;
         confetti.style.top = `${centerY}px`;
-
+        
         if (Math.random() > 0.5) {
             confetti.style.borderRadius = '50%';
         }
@@ -135,14 +129,8 @@ function createConfetti(element) {
         const ty = Math.sin(angle) * velocity - 50;
 
         confetti.animate([
-            {
-                transform: `translate(0, 0) rotate(0deg)`,
-                opacity: 1
-            },
-            {
-                transform: `translate(${tx}px, ${ty}px) rotate(${Math.random() * 720}deg)`,
-                opacity: 0
-            }
+            { transform: `translate(0, 0) rotate(0deg)`, opacity: 1 },
+            { transform: `translate(${tx}px, ${ty}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
         ], {
             duration: 1000 + Math.random() * 1000,
             easing: 'cubic-bezier(0.25, 1, 0.5, 1)'

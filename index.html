@@ -49,32 +49,37 @@
         </div>
     </section>
 
-    <!-- SLIDE INTRODUÇÃO (Partie 1) -->
-    <section id="slide-intro" class="slide">
-        <div class="content-layout">
-            <div class="text-box">
-                <h2 class="slide-title">Introdução</h2>
-                <p>O cérebro é um órgão complexo, com alta diversidade celular. A regulação pós-transcricional (splicing alternativo) é crucial para essa diversidade e está ligada a doenças neurológicas.</p>
+    <!-- Introdução: diversidade celular -->
+    <section id="slide-intro" class="slide intro-group">
+        <h2 class="slide-title">Diversidade celular e regulação pós-transcricional no cérebro</h2>
+        <div class="intro-body">
+            <div class="intro-top">
+                <img class="brain-watermark" src="img/cerebro.png" alt="" aria-hidden="true">
+                <p><strong>Cérebro:</strong> elevada diversidade celular e complexidade da regulação pós-transcricional.</p>
             </div>
-            <div class="image-box">
-                <img src="img/fig1.png" alt="Figura 1" class="graph-img">
-                <span class="source">Fonte: Nature (2026)</span>
+            <div class="intro-bottom">
+                <div class="intro-stats">
+                    <div class="intro-circles"><div><strong class="stat-circle mouse">63%</strong><span>Camundongos</span></div><div><strong class="stat-circle human">95%</strong><span>Humanos</span></div></div>
+                    <p>Genes sujeitos ao splicing alternativo</p>
+                    <span class="intro-source">Fonte: Sison et al. (2026), refs. 20–21.</span>
+                </div>
+                <div class="intro-flow"><span class="intro-link-arrow" aria-hidden="true">↓</span><h3>Splicing alternativo</h3><div>Gene</div><span>↓</span><div>Múltiplas isoformas</div><span>↓</span><div>Especificidade do tipo celular</div></div>
             </div>
         </div>
     </section>
-
-    <!-- SLIDE PROBLEMÁTICA (Partie 2) -->
-    <section id="slide-prob" class="slide">
-        <div class="content-layout">
-            <div class="text-box">
-                <h2 class="slide-title">Problemática</h2>
-                <p>Sabemos que o RNA e a proteína não têm uma correlação perfeita no cérebro. As técnicas atuais não permitem medir a tradução com sensibilidade a isoformas em resolução de célula única.</p>
-                <p>Como resolver isso?</p>
+    <!-- Problemática -->
+    <section id="slide-prob" class="slide intro-group">
+        <h2 class="slide-title">Problemática</h2>
+        <div class="intro-problem">
+            <div><div class="intro-equation"><span>Quantidade<br>de mRNA</span><b>≠</b><span>Quantidade de<br>proteína sintetizada</span></div>
+                <h3>Por quê?</h3><ul><li>Armazenamento citoplasmático.</li><li>Degradação do mRNA.</li><li>Regulação por microRNAs e proteínas de ligação ao RNA.</li><li>Tradução localizada em axônios e dendritos, dependente de estímulos.</li></ul>
             </div>
-            <div class="image-box">
-                <img src="img/fig2.png" alt="Figura 2" class="graph-img">
-            </div>
+            <div><h3>Limitações das técnicas tradicionais</h3><table class="intro-table"><thead><tr><th>scRNA-seq tradicional</th><th>Ribo-seq tradicional</th></tr></thead><tbody><tr><td>Abundância de RNA, não a tradução.</td><td>Requer maior quantidade de material biológico.</td></tr><tr><td colspan="2">Resolução limitada de isoformas em abordagens convencionais de leitura curta.</td></tr></tbody></table></div>
         </div>
+    </section>
+    <!-- Objetivo e abordagem -->
+    <section id="slide-obj" class="slide intro-group">
+        <div class="intro-objective"><div class="objective-left"><h2 class="slide-title">Objetivo e abordagem</h2><div class="objective-copy"><h3>Objetivo</h3><p>Mapear a tradução de isoformas no cérebro de camundongos, com resolução unicelular, e caracterizar sua variação entre diferentes tipos celulares.</p><hr><h3>Abordagem metodológica</h3><p>Combinação do Ribo-STAMP com o sequenciamento de RNA de leituras curtas e longas em células individuais, permitindo investigar a atividade traducional de isoformas específicas.</p></div></div><figure><img src="img/ribostamp.png" alt="Esquema Ribo-STAMP: edição C para U por APOBEC1, sequenciamento e quantificação das edições"><figcaption class="intro-source">Fonte: Sison et al. (2026) — Fig. 1a.</figcaption></figure></div>
     </section>
 
     <!-- ========================================================= -->
@@ -304,16 +309,29 @@
     </section>
 
     <!-- Slide 8 (Partie 3) -->
-    <section id="slide-res8" class="slide">
-        <div class="content-layout center-content">
-            <div class="text-box text-center">
-                <h2 class="slide-title">O que o Ribo-STAMP revela sobre o cérebro?</h2>
-                <ul class="conclusion-list">
-                    <li>Primeira vez que se mapeia tradução sensível a isoformas em célula única no cérebro.</li>
-                    <li>A tradução é uma camada regulatória crucial que o scRNA-seq não captura.</li>
-                    <li>Implicações: entender doenças neurológicas ligadas a splicing.</li>
-                </ul>
+    <section id="slide-res8" class="slide" style="padding:clamp(88px,13vh,110px) 55px 22px;gap:clamp(8px,1.8vh,20px);justify-content:center;box-sizing:border-box;">
+        <h2 class="slide-title" style="font-size:clamp(1.4rem,2.7vw,2.4rem);margin:0;padding:10px 24px;text-align:center;">Discussão, limitações e perspectivas</h2>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:1300px;align-items:stretch;">
+            <div style="padding:0 clamp(12px,2vw,28px);border-right:1px solid #ccc6be;">
+                <div style="display:flex;justify-content:center;margin-bottom:8px;color:var(--burgundy);"><svg aria-hidden="true" viewBox="0 0 48 48" style="width:clamp(42px,5vw,70px);height:auto;border:1px solid currentColor;border-radius:50%;padding:8px;" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 34V10M10 34H35M15 27L22 18L28 23L36 11"/></svg></div>
+                <h3 style="color:var(--burgundy);font-size:clamp(1rem,1.55vw,1.35rem);text-align:center;margin-bottom:10px;">Principais contribuições</h3>
+                <ul style="padding-left:20px;font-size:clamp(.85rem,1.35vw,1.15rem);line-height:1.4;display:grid;gap:8px;"><li>Tradução específica de isoformas e de tipos celulares.</li><li>Dissociação entre abundância de RNA e atividade traducional.</li><li>Maior atividade traducional basal em CA3.</li></ul>
             </div>
+            <div style="padding:0 clamp(12px,2vw,28px);border-right:1px solid #ccc6be;">
+                <div style="display:flex;justify-content:center;margin-bottom:8px;color:var(--burgundy);"><svg aria-hidden="true" viewBox="0 0 48 48" style="width:clamp(42px,5vw,70px);height:auto;border:1px solid currentColor;border-radius:50%;padding:8px;" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8L40 37H8Z M24 18V27M24 32V33"/></svg></div>
+                <h3 style="color:var(--burgundy);font-size:clamp(1rem,1.55vw,1.35rem);text-align:center;margin-bottom:10px;">Limitações do Ribo-STAMP</h3>
+                <ul style="padding-left:20px;font-size:clamp(.85rem,1.35vw,1.15rem);line-height:1.4;display:grid;gap:8px;"><li>Dependência da profundidade de sequenciamento.</li><li>Dependência da eficiência de edição do RNA.</li></ul>
+            </div>
+            <div style="padding:0 clamp(12px,2vw,28px);">
+                <div style="display:flex;justify-content:center;margin-bottom:8px;color:var(--burgundy);"><svg aria-hidden="true" viewBox="0 0 48 48" style="width:clamp(42px,5vw,70px);height:auto;border:1px solid currentColor;border-radius:50%;padding:8px;" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="23" cy="25" r="15"/><circle cx="23" cy="25" r="8"/><path d="M23 25L39 9M32 9H39V16"/></svg></div>
+                <h3 style="color:var(--burgundy);font-size:clamp(1rem,1.55vw,1.35rem);text-align:center;margin-bottom:10px;">Perspectivas</h3>
+                <ul style="padding-left:20px;font-size:clamp(.85rem,1.35vw,1.15rem);line-height:1.4;display:grid;gap:8px;"><li>Aprimoramento do sequenciamento de leituras longas.</li><li>Desenvolvimento de editores de RNA mais eficientes e específicos.</li><li>Investigação da tradução na fisiologia e nas doenças neurológicas.</li></ul>
+            </div>
+        </div>
+        <div style="width:90%;max-width:1100px;border-top:1px solid #ccc6be;padding-top:clamp(8px,1.4vh,16px);text-align:center;">
+            <h3 style="color:var(--burgundy);font-size:clamp(1.1rem,1.8vw,1.5rem);margin-bottom:10px;">Conclusão</h3>
+            <p style="font-size:clamp(1rem,1.55vw,1.35rem);line-height:1.5;">O Ribo-STAMP amplia a compreensão da regulação da expressão gênica no cérebro, permitindo investigar a tradução com <strong>resolução de isoformas e de células individuais.</strong></p>
+            <p class="source" style="margin-top:8px;">Sison et al. — Nature (2026)</p>
         </div>
     </section>
 

@@ -495,3 +495,39 @@ body {
     z-index: 9999;
     pointer-events: none;
 }
+/* Introdução do grupo — estilos restritos aos três novos slides */
+.slide.intro-group { padding: 78px 5vw 24px; justify-content: flex-start; gap: clamp(10px, 2vh, 20px); }
+.intro-group .slide-title { margin: 0; font-size: clamp(19px, 2.45vw, 34px); padding: 8px 24px; text-align:center; flex-shrink:0; }
+.intro-group h3 { color:var(--burgundy); font-size:clamp(16px,1.65vw,24px); margin-bottom: .55em; }
+.intro-body { width:100%; flex:1; min-height:0; display:grid; grid-template-rows: 38% 62%; }
+.intro-top { position:relative; display:flex; align-items:center; justify-content:flex-end; }
+.intro-top p { width:68%; font-family:'Playfair Display',serif; font-size:clamp(20px,2.5vw,36px); line-height:1.4; z-index:1; }
+.brain-watermark { position:absolute; left:-3%; top:50%; width:42%; height:140%; object-fit:contain; filter:brightness(.48) sepia(.35); opacity:.23; transform:translateY(-50%); pointer-events:none; animation:brain-breathe 7s ease-in-out infinite; }
+@keyframes brain-breathe { 0%,100% {transform:translateY(-50%) scale(1);opacity:.19} 50% {transform:translateY(calc(-50% - 6px)) scale(1.035);opacity:.28} }
+@media(prefers-reduced-motion:reduce){.brain-watermark{animation:none}}
+.intro-bottom {display:grid;grid-template-columns: 46% 54%; align-items:center; min-height:0; }
+.intro-stats {text-align:center; position:relative; z-index:1;}
+.intro-circles {display:flex;align-items:flex-end;justify-content:center;gap:3vw;margin-bottom:12px;}
+.intro-circles > div {display:flex;flex-direction:column;align-items:center;gap:8px;}
+.stat-circle {display:grid;place-items:center;border-radius:50%;background:var(--burgundy);color:white;font-size:clamp(24px,5vh,48px);}
+.stat-circle.mouse {width:clamp(65px,15vh,135px);aspect-ratio:1;}.stat-circle.human {width:clamp(85px,18.4vh,166px);aspect-ratio:1;}
+.intro-stats p,.intro-circles span {font-size:clamp(13px,1.45vw,20px);}.intro-source{display:block;font-size:clamp(10px,1vw,14px);font-style:italic;color:#666;margin-top:8px;}
+.intro-flow {display:flex;flex-direction:column;align-items:center;gap:clamp(3px,.7vh,8px);text-align:center;}
+.intro-flow h3 {margin:0;}.intro-flow div {border:1px solid var(--burgundy);background:rgba(122,31,43,.07);border-radius:30px;padding:clamp(5px,1vh,10px) 22px;font-size:clamp(14px,1.65vw,23px);}.intro-flow span{color:var(--burgundy);font-size:clamp(16px,2.7vh,26px);line-height:1;}
+.intro-problem,.intro-objective {display:grid;grid-template-columns:1fr 1fr;gap:3vw;width:100%;flex:1;min-height:0;align-items:center;font-size:clamp(14px,1.65vw,23px);line-height:1.45;}
+.intro-problem > div:first-child {border-right:1px solid #c5bfb5;padding-right:2vw;}.intro-equation{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:center;font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(16px,1.8vw,26px);margin-bottom:2vh;}.intro-equation b{color:var(--burgundy);font-size:1.5em;}.intro-problem ul{padding-left:1.2em;}.intro-problem li{margin-bottom:.5em;}.intro-table{border-collapse:collapse;width:100%;text-align:center;font-size:.9em;}.intro-table th,.intro-table td{border:1px solid #bcb7af;padding:clamp(8px,2vh,22px) 10px;}.intro-table th{background:var(--burgundy);color:white;}.intro-table td{background:rgba(255,255,255,.45);}
+.intro-objective {grid-template-columns:1.15fr .85fr;}.intro-objective p{margin-bottom:1.2em;}.intro-objective hr{border:0;border-top:1px solid #c5bfb5;margin:1em 0;}.intro-objective figure{height:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}.intro-objective img{display:block;max-width:100%;max-height:calc(100% - 30px);min-height:0;object-fit:contain;border-radius:4px;}.intro-objective figcaption{text-align:center;}
+@media(max-height:620px){.slide.intro-group{padding-top:72px;gap:8px;}.intro-group .slide-title{font-size:clamp(18px,2.25vw,28px);}.intro-problem,.intro-objective{font-size:clamp(13px,1.4vw,18px);}.intro-top p{font-size:clamp(18px,2.2vw,28px);}}
+
+/* Ajustes exclusivos dos três slides introdutórios */
+#slide-intro .brain-watermark { left:-4%; top:61%; width:49%; height:175%; }
+#slide-intro .intro-top p { width:62%; padding-right:1vw; }
+#slide-intro .intro-flow { position:relative; }
+#slide-intro .intro-flow .intro-link-arrow { position:absolute; bottom:100%; left:50%; transform:translateX(-50%); margin-bottom:clamp(8px,2vh,22px); font-size:clamp(24px,4vh,38px); }
+#slide-prob .intro-equation { justify-content:center; gap:clamp(12px,2vw,28px); }
+#slide-obj .intro-objective { grid-template-columns:1.15fr .85fr; align-items:stretch; }
+#slide-obj .objective-left { display:flex; flex-direction:column; align-items:flex-start; min-height:0; }
+#slide-obj .objective-left .slide-title { align-self:center; }
+#slide-obj .objective-copy { flex:1; display:flex; flex-direction:column; justify-content:center; width:100%; }
+#slide-obj .intro-objective figure { margin:clamp(12px,2.5vh,26px) 0 0; height:auto; }
+#slide-obj .intro-objective img { max-height:calc(100% - 30px); max-width:94%; }
